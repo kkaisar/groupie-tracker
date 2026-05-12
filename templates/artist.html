@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{{.Artist.Name}} — Groupie Tracker</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <h1><a href="/" class="back">←</a> {{.Artist.Name}}</h1>
+    </header>
+
+    <main class="artist-page">
+        <section class="artist-info">
+            <img src="{{.Artist.Image}}" alt="{{.Artist.Name}}">
+            <dl>
+                <dt>Образована</dt><dd>{{.Artist.CreationDate}}</dd>
+                <dt>Первый альбом</dt><dd>{{.Artist.FirstAlbum}}</dd>
+                <dt>Участники</dt>
+                <dd>
+                    <ul class="members">
+                        {{range .Artist.Members}}<li>{{.}}</li>{{end}}
+                    </ul>
+                </dd>
+            </dl>
+        </section>
+
+        <div class="grid-two">
+            <section>
+                <h2>Локации</h2>
+                {{if .Location.Locations}}
+                    <ul class="plain">
+                        {{range .Location.Locations}}<li>{{.}}</li>{{end}}
+                    </ul>
+                {{else}}
+                    <p class="dim">Нет данных.</p>
+                {{end}}
+            </section>
+
+            <section>
+                <h2>Даты</h2>
+                {{if .Date.Dates}}
+                    <ul class="plain">
+                        {{range .Date.Dates}}<li>{{.}}</li>{{end}}
+                    </ul>
+                {{else}}
+                    <p class="dim">Нет данных.</p>
+                {{end}}
+            </section>
+        </div>
+
+        <section class="concerts">
+            <h2>Расписание концертов</h2>
+            {{if .Relation.DatesLocations}}
+                <ul class="concert-list">
+                    {{range $location, $dates := .Relation.DatesLocations}}
+                    <li>
+                        <strong>{{$location}}</strong>
+                        <ul>
+                            {{range $dates}}<li>{{.}}</li>{{end}}
+                        </ul>
+                    </li>
+                    {{end}}
+                </ul>
+            {{else}}
+                <p class="dim">Нет данных о концертах.</p>
+            {{end}}
+        </section>
+    </main>
+</body>
+</html>

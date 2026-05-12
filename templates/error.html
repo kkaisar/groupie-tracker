@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{{.Status}} {{.Title}} — Groupie Tracker</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <main class="error-page">
+        <div class="error-code">{{.Status}}</div>
+        <h1>{{.Title}}</h1>
+        <p>{{.Message}}</p>
+        <a href="/" class="back-home">На главную</a>
+    </main>
+</body>
+</html>

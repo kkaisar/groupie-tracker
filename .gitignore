@@ -1,0 +1,36 @@
+# Binaries (генерируется `go build`)
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Test binary, coverage output
+*.test
+*.out
+coverage.html
+
+# Go workspace
+go.work
+go.work.sum
+
+# Dependency directory (если когда-нибудь появится vendor/)
+/vendor/
+
+# IDE / редакторы
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+Thumbs.db
+.DS_Store
+Desktop.ini
+
+# Локальные конфиги
+.env
+.env.local
+
+# Claude Code (локальные настройки ассистента)
+.claude/

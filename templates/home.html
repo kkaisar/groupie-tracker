@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Groupie Tracker</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <h1>Groupie Tracker</h1>
+
+        <!--
+        Форма поиска. method="get" — параметры пойдут в URL как ?q=...&year_from=...
+        action="/" — отправка на тот же эндпоинт.
+        value="{{.Query}}" — после сабмита поле сохраняет введённый текст.
+        -->
+        <form class="search" method="get" action="/">
+            <input type="text" name="q" placeholder="Имя группы..." value="{{.Query}}">
+            <input type="number" name="year_from" placeholder="Год от"  value="{{.YearFrom}}">
+            <input type="number" name="year_to"   placeholder="Год до"  value="{{.YearTo}}">
+            <button type="submit">Искать</button>
+            <a class="reset" href="/">Сброс</a>
+        </form>
+    </header>
+
+    <main>
+        {{if .Artists}}
+            <ul class="artists">
+                {{range .Artists}}
+                <li class="artist-card">
+                    <a href="/artist/{{.ID}}">
+                        <img src="{{.Image}}" alt="{{.Name}}">
+                        <h2>{{.Name}}</h2>
+                    </a>
+                </li>
+                {{end}}
+            </ul>
+        {{else}}
+            <p class="empty">Ничего не найдено.</p>
+        {{end}}
+    </main>
+</body>
+</html>

@@ -1,0 +1,235 @@
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    background: #111;
+    color: #eee;
+}
+
+header {
+    padding: 1.5rem 2rem;
+    border-bottom: 1px solid #333;
+}
+
+header h1 {
+    margin: 0 0 1rem;
+    font-size: 1.5rem;
+}
+
+.search {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    align-items: center;
+}
+
+.search input {
+    background: #1a1a1a;
+    color: #eee;
+    border: 1px solid #333;
+    border-radius: 4px;
+    padding: .5rem .8rem;
+    font-size: .95rem;
+}
+
+.search input[type="text"] {
+    flex: 1;
+    min-width: 200px;
+}
+
+.search input[type="number"] {
+    width: 100px;
+}
+
+.search button {
+    background: #4a90e2;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    padding: .55rem 1.2rem;
+    font-size: .95rem;
+    cursor: pointer;
+}
+
+.search button:hover {
+    background: #357ab8;
+}
+
+.search .reset {
+    color: #888;
+    text-decoration: none;
+    padding: .55rem .8rem;
+    font-size: .9rem;
+}
+
+.search .reset:hover {
+    color: #eee;
+}
+
+.empty {
+    text-align: center;
+    color: #888;
+    padding: 3rem 0;
+}
+
+.error-page {
+    max-width: 500px;
+    margin: 4rem auto;
+    text-align: center;
+}
+
+.error-page .error-code {
+    font-size: 6rem;
+    font-weight: bold;
+    color: #4a90e2;
+    line-height: 1;
+}
+
+.error-page h1 {
+    margin: 1rem 0;
+}
+
+.error-page p {
+    color: #888;
+}
+
+.back-home {
+    display: inline-block;
+    margin-top: 1.5rem;
+    background: #4a90e2;
+    color: #fff;
+    padding: .6rem 1.5rem;
+    border-radius: 4px;
+    text-decoration: none;
+}
+
+.back-home:hover {
+    background: #357ab8;
+}
+
+main {
+    padding: 2rem;
+}
+
+.artists {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1.5rem;
+}
+
+.artist-card a {
+    display: block;
+    background: #222;
+    border-radius: 8px;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    transition: transform .15s ease;
+}
+
+.artist-card a:hover {
+    transform: translateY(-3px);
+}
+
+.artist-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+}
+
+.artist-card h2 {
+    margin: 0;
+    padding: .8rem 1rem;
+    font-size: 1rem;
+}
+
+.back {
+    color: #eee;
+    text-decoration: none;
+    margin-right: .5rem;
+}
+
+.artist-page {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.artist-info {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.artist-info img {
+    width: 100%;
+    border-radius: 8px;
+}
+
+.artist-info dl {
+    margin: 0;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: .5rem 1rem;
+}
+
+.artist-info dt {
+    color: #888;
+}
+
+.artist-info dd {
+    margin: 0;
+}
+
+.members {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.grid-two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.grid-two h2,
+.concerts h2 {
+    border-bottom: 1px solid #333;
+    padding-bottom: .5rem;
+}
+
+.plain {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.plain li {
+    padding: .3rem 0;
+    border-bottom: 1px solid #1f1f1f;
+}
+
+.dim {
+    color: #666;
+}
+
+.concert-list {
+    list-style: none;
+    padding: 0;
+}
+
+.concert-list > li {
+    margin-bottom: 1rem;
+}
+
+.concert-list ul {
+    margin: .3rem 0 0 1.5rem;
+    padding: 0;
+}
